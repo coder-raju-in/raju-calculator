@@ -1,4 +1,3 @@
-
 name: Build RAJU Calculator APK
 
 on:
@@ -36,7 +35,13 @@ jobs:
           python -m pip install --upgrade pip setuptools
           pip install buildozer cython==0.29.36
 
-            - name: Build APK
+      - name: Accept Android SDK licenses
+        run: |
+          mkdir -p "$HOME/.android"
+          touch "$HOME/.android/repositories.cfg"
+          yes | buildozer android debug || true
+
+      - name: Build APK
         run: |
           yes | buildozer android debug
 
