@@ -1,3 +1,4 @@
+
 name: Build RAJU Calculator APK
 
 on:
@@ -45,21 +46,20 @@ jobs:
 
           if [ -z "$SDKMANAGER" ]; then
             echo "SDK Manager not found"
-            find "$SDK" -maxdepth 5 -type d
             exit 1
           fi
 
-          echo "Found SDK Manager: $SDKMANAGER"
+          echo "SDK Manager: $SDKMANAGER"
 
-          mkdir -p "$SDK/tools/bin"
-          ln -sf "$SDKMANAGER" "$SDK/tools/bin/sdkmanager"
+          yes | "$SDKMANAGER" --sdk_root="$SDK" --licenses || true
 
-          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses
-
-          "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" \
+          "$SDKMANAGER" --sdk_root="$SDK" \
             "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0"
+
+          echo "Installed Android SDK packages:"
+          ls -la "$SDK/build-tools"
 
       - name: Build APK
         run: |
